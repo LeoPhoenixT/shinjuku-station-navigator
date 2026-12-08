@@ -1,5 +1,5 @@
 # Node.js is build-only. Keep the security patch and reviewed image digest explicit.
-FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS build
 
 WORKDIR /app
 ARG NODE_MAX_OLD_SPACE_SIZE=768
