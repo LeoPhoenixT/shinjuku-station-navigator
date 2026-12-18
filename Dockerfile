@@ -1,5 +1,5 @@
 # Node.js is build-only. Keep the security patch and reviewed image digest explicit.
-FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS build
 
 WORKDIR /app
 ARG NODE_MAX_OLD_SPACE_SIZE=768
@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build:bundle
 
 # Static serving needs no curl or optional XML/image/JavaScript modules.
-FROM nginx:1.31.10-alpine3.24-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc
+FROM nginx:1.31.11-alpine3.24-slim@sha256:4914b6d4001f5e5b0543ff428395c5ed68f636cd0316559d5f510bc2ec07f8ca
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
