@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build:bundle
 
 # Static serving needs no curl or optional XML/image/JavaScript modules.
-FROM nginx:1.31.11-alpine3.24-slim@sha256:4914b6d4001f5e5b0543ff428395c5ed68f636cd0316559d5f510bc2ec07f8ca
+FROM nginx:1.31.11-alpine3.24-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
